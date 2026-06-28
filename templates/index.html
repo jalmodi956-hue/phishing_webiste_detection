@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+
+        .password-box {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .password-box input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .show-btn {
+            width: auto;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .show-btn:hover {
+            background: #0056b3;
+        }
+
+        .check-btn {
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .check-btn:hover {
+            background-color: #45a049;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            border-left: 5px solid transparent;
+        }
+
+        .strength-bar {
+            width: 100%;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.3s ease;
+            background-color: currentColor;
+        }
+
+        .green {
+            border-left-color: green;
+            color: green;
+        }
+
+        .orange {
+            border-left-color: orange;
+            color: orange;
+        }
+
+        .red {
+            border-left-color: red;
+            color: red;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .checklist{
+           margin-top : 20px;
+           padding: 15px;
+           background: #f8f9fa;
+           border-radius: 8px;    
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🔒 Password Strength Checker</h2>
+    <button id="darkModeBtn" onclick="toggleDarkMode()">
+    🌙 Dark Mode
+    </button>
+
+    <form method="POST">
+
+        <div class="password-box">
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password to test"
+                oninput="checkStrength()"
+                required
+            >
+
+            <button
+                type="button"
+                class="show-btn"
+                id="toggleBtn"
+                onclick="togglePassword()"
+            >
+                👁️ Show
+            </button>
+
+        </div>
+         <button type="submit" class="check-btn">
+    Check Strength
+    </button>
+
+        <button type="button" class="copy-btn" 
+        onclick="copyPassword()">
+        📋 Copy Password
+    </button>
+
+    <button type="button" class="generate-btn" 
+    onclick="generatePassword()">
+    🎲 Generate Strong Password
+</button>
+
+    </form>
+
+<div class="checklist">
+
+    <h4>Password Requirements</h4>
+
+    <p id="length">❌ At least 8 Characters</p>
+
+    <p id="upper">❌ One Uppercase Letter</p>
+
+    <p id="lower">❌ One Lowercase Letter</p>
+
+    <p id="number">❌ One Number</p>
+
+    <p id="special">❌ One Special Character</p>
+
+</div>
+    
+    {% if result %}
+    <div class="result-box {{ result.color }}">
+
+        <h3 style="margin-bottom:10px;">
+            Strength : {{ result.strength }}
+        </h3>
+
+        <p><b>Score :</b> {{ result.score }}/100</p>
+       <p><b>Estimated Crack Time :</b> {{ result.crack_time }}</p> 
+
+        <div class="strength-bar">
+            <div class="strength-fill {{ result.color }}"
+                    data-score="{{ result.score }}">
+            </div>
+        </div>
+
+        {% if result.feedback %}
+            {% if result.strength != 'Very Strong' %}
+            <p style="margin-top:8px; color:#666;">
+                To make it stronger, add:
+            </p>
+            {% endif %}
+            <ul>
+                {% for tip in result.feedback %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    var password = document.getElementById("password");
+    var button = document.getElementById("toggleBtn");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        button.innerHTML = "🙈 Hide";
+
+    }else{
+
+        password.type = "password";
+        button.innerHTML = "👁️ Show";
+
+    }
+
+}
+
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
