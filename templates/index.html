@@ -3,251 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Strength Checker</title>
-
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-
-        .container {
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 420px;
-        }
-
-        h2 {
-            margin-top: 0;
-            color: #333;
-            text-align: center;
-        }
-
-        .password-box {
-            display: flex;
-            gap: 10px;
-            margin: 15px 0;
-        }
-
-        .password-box input {
-            flex: 1;
-            padding: 10px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-
-        .show-btn {
-            width: auto;
-            padding: 10px 15px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .show-btn:hover {
-            background: #0056b3;
-        }
-
-        .check-btn {
-            width: 100%;
-            background-color: #4CAF50;
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .check-btn:hover {
-            background-color: #45a049;
-        }
-
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 5px;
-            background-color: #f9f9f9;
-            border-left: 5px solid transparent;
-        }
-
-        .strength-bar {
-            width: 100%;
-            height: 12px;
-            background-color: #e0e0e0;
-            border-radius: 6px;
-            overflow: hidden;
-            margin-top: 15px;
-        }
-
-        .strength-fill {
-            height: 100%;
-            border-radius: 6px;
-            transition: width 0.3s ease;
-            background-color: currentColor;
-        }
-
-        .green {
-            border-left-color: green;
-            color: green;
-        }
-
-        .orange {
-            border-left-color: orange;
-            color: orange;
-        }
-
-        .red {
-            border-left-color: red;
-            color: red;
-        }
-
-        ul {
-            padding-left: 20px;
-            margin-top: 10px;
-            color: #555;
-        }
-
-        .checklist{
-           margin-top : 20px;
-           padding: 15px;
-           background: #f8f9fa;
-           border-radius: 8px;    
-        }
-
-    </style>
-
+    <title>Cyber Password Security Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<div class="container">
+    <div class="cyber-bg"></div>
 
-    <h2>🔒 Password Strength Checker</h2>
-    <button id="darkModeBtn" onclick="toggleDarkMode()">
-    🌙 Dark Mode
-    </button>
-
-    <form method="POST">
-
-        <div class="password-box">
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter password to test"
-                oninput="checkStrength()"
-                required
-            >
-
-            <button
-                type="button"
-                class="show-btn"
-                id="toggleBtn"
-                onclick="togglePassword()"
-            >
-                👁️ Show
-            </button>
-
-        </div>
-         <button type="submit" class="check-btn">
-    Check Strength
-    </button>
-
-        <button type="button" class="copy-btn" 
-        onclick="copyPassword()">
-        📋 Copy Password
-    </button>
-
-    <button type="button" class="generate-btn" 
-    onclick="generatePassword()">
-    🎲 Generate Strong Password
-</button>
-
-    </form>
-
-<div class="checklist">
-
-    <h4>Password Requirements</h4>
-
-    <p id="length">❌ At least 8 Characters</p>
-
-    <p id="upper">❌ One Uppercase Letter</p>
-
-    <p id="lower">❌ One Lowercase Letter</p>
-
-    <p id="number">❌ One Number</p>
-
-    <p id="special">❌ One Special Character</p>
-
-</div>
-    
-    {% if result %}
-    <div class="result-box {{ result.color }}">
-
-        <h3 style="margin-bottom:10px;">
-            Strength : {{ result.strength }}
-        </h3>
-
-        <p><b>Score :</b> {{ result.score }}/100</p>
-       <p><b>Estimated Crack Time :</b> {{ result.crack_time }}</p> 
-
-        <div class="strength-bar">
-            <div class="strength-fill {{ result.color }}"
-                    data-score="{{ result.score }}">
-            </div>
-        </div>
-
-        {% if result.feedback %}
-            {% if result.strength != 'Very Strong' %}
-            <p style="margin-top:8px; color:#666;">
-                To make it stronger, add:
+    <div class="container">
+        <!-- Header -->
+        <div class="hero-section">
+            <h1 class="cyber-title">CYBER PASSWORD SECURITY ENGINE</h1>
+            <p class="subtitle">
+                Analyze password strength, entropy, estimated crack time, and security risk in real time.
             </p>
+        </div>
+
+        <!-- Input Form -->
+        <form method="POST" class="cyber-form">
+            <div class="input-group">
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Enter your password for security analysis..."
+                    required
+                >
+                <button type="button" class="btn-secondary" id="togglePassword">Show</button>
+                <button type="button" class="btn-warning" id="copyPassword">Copy</button>
+                <button type="submit" class="btn-primary">Scan Password</button>
+            </div>
+        </form>
+
+        <!-- Live Preview Engine -->
+        <div class="result-box neon-box">
+            <h3>LIVE SECURITY ENGINE</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Security Score</span>
+                    <span class="stat-value" id="scoreText">0/100</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Strength Level</span>
+                    <span class="stat-value strength-text" id="strengthText">Weak</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="strengthBar"></div>
+            </div>
+
+            <p class="scan-note">Live analysis updates as you type.</p>
+        </div>
+
+        {% if result %}
+        <!-- Final Result -->
+        <div class="result-box neon-box final-result-box">
+            <h3>FINAL SECURITY ANALYSIS</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Password Score</span>
+                    <span class="stat-value" id="finalScoreValue">
+                        {{ result.score }}/100
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Strength</span>
+                    <span class="stat-value strength-text" id="finalStrengthValue">
+                        {{ result.strength }}
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Entropy</span>
+                    <span class="stat-value">{{ result.entropy }}</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Estimated Crack Time</span>
+                    <span class="stat-value">{{ result.crack_time }}</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="finalStrengthBar"
+                     data-score="{{ result.score }}"
+                     data-color="{{ result.color }}">
+                </div>
+            </div>
+
+            {% if result.feedback %}
+                <div class="result-box inner-box">
+                    <h3>SECURITY RECOMMENDATIONS</h3>
+                    <ul class="feedback-list">
+                        {% for item in result.feedback %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% else %}
+                <div class="result-box inner-box success-box">
+                    <h3>STATUS</h3>
+                    <p class="success-text">
+                        Excellent. Your password appears strong and has a good security profile.
+                    </p>
+                </div>
             {% endif %}
-            <ul>
-                {% for tip in result.feedback %}
-                <li>{{ tip }}</li>
-                {% endfor %}
-            </ul>
+        </div>
         {% endif %}
 
+        <!-- Security Tips -->
+        <div class="result-box neon-box">
+            <h3>SECURITY HARDENING TIPS</h3>
+            <ul class="feedback-list">
+                <li>Use at least 12–16 characters for stronger password security.</li>
+                <li>Mix uppercase, lowercase, numbers, and special symbols.</li>
+                <li>Avoid common passwords like <b>123456</b>, <b>password</b>, or <b>admin</b>.</li>
+                <li>Do not use predictable patterns like <b>abc123</b>, <b>qwerty</b>, or repeated characters.</li>
+                <li>Use a unique password for every account and consider a password manager.</li>
+            </ul>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-links">
+            <a href="{{ url_for('history') }}">📜 Scan History</a>
+            <a href="{{ url_for('dashboard') }}">📊 Security Dashboard</a>
+            <a href="{{ url_for('export_csv') }}">⬇ Export Report</a>
+        </div>
     </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% if result %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var finalBar = document.getElementById('finalStrengthBar');
+            if (finalBar) {
+                var score = finalBar.dataset.score;
+                var color = finalBar.dataset.color;
+                if (score) {
+                    finalBar.style.width = score + '%';
+                }
+                if (color) {
+                    finalBar.style.backgroundColor = color;
+                }
+                var scoreValue = document.getElementById('finalScoreValue');
+                var strengthValue = document.getElementById('finalStrengthValue');
+                if (scoreValue && color) {
+                    scoreValue.style.color = color;
+                }
+                if (strengthValue && color) {
+                    strengthValue.style.color = color;
+                }
+            }
+        });
+    </script>
     {% endif %}
-
-</div>
-
-<script>
-
-function togglePassword() {
-
-    var password = document.getElementById("password");
-    var button = document.getElementById("toggleBtn");
-
-    if(password.type === "password"){
-
-        password.type = "text";
-        button.innerHTML = "🙈 Hide";
-
-    }else{
-
-        password.type = "password";
-        button.innerHTML = "👁️ Show";
-
-    }
-
-}
-
-</script>
-<script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
